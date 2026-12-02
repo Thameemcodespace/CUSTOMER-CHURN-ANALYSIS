@@ -1,0 +1,8 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+uploads/*.csv
+uploads/*.xlsx
+static/churn_distribution.png
+static/risk_distribution.png

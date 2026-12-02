@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="brand">CHURN<span>INSIGHT</span></div>
+    <p>Customer Behaviour & Retention Intelligence</p>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">CUSTOMER ANALYTICS PLATFORM</span>
+        <h1>Understand Churn.<br><span>Retain Customers.</span></h1>
+        <p>Discover cancellation patterns, understand customer engagement and identify retention opportunities using data-driven analysis.</p>
+    </section>
+
+    <section class="upload-card">
+        <div class="upload-icon">↑</div>
+        <h2>Upload Customer Dataset</h2>
+        <p>Upload a CSV or Excel file containing customer subscription information.</p>
+
+        <form action="/analyse" method="POST" enctype="multipart/form-data">
+            <label class="file-label" for="dataset">Choose Customer Dataset</label>
+            <input type="file" id="dataset" name="dataset" accept=".csv,.xlsx" required>
+            <p id="file-name">No file selected</p>
+            <button type="submit" id="analyse-button">Analyse Customer Churn →</button>
+        </form>
+
+        <small>Supported formats: CSV, XLSX | Maximum file size: 20 MB</small>
+    </section>
+
+    <section class="features">
+        <div class="feature">
+            <span>01</span>
+            <h3>Churn Detection</h3>
+            <p>Measure customer cancellations and retention rates.</p>
+        </div>
+        <div class="feature">
+            <span>02</span>
+            <h3>Behaviour Analysis</h3>
+            <p>Compare customer activity and engagement patterns.</p>
+        </div>
+        <div class="feature">
+            <span>03</span>
+            <h3>Retention Insights</h3>
+            <p>Identify risk indicators and practical retention actions.</p>
+        </div>
+    </section>
+
+    <section class="requirements">
+        <h2>Dataset Requirement</h2>
+        <p>Your dataset must contain a churn-status column named <strong>Churn</strong>, <strong>Exited</strong>, <strong>Cancelled</strong> or <strong>Is_Churned</strong>.</p>
+        <p>Use Yes/No, True/False or 1/0 to indicate churn status.</p>
+        <p>Optional columns such as CustomerID, Tenure, MonthlyCharges, LoginCount and EngagementScore can provide additional insights.</p>
+    </section>
+
+</main>
+
+<footer>CHURNINSIGHT | Customer Retention Intelligence</footer>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

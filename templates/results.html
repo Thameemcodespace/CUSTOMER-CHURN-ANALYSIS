@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Analysis Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="brand">CHURN<span>INSIGHT</span></div>
+    <p>Customer Churn Analysis Report</p>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">ANALYSIS COMPLETED</span>
+        <h1>Customer <span>Insights</span></h1>
+        <p>Analysis of {{ filename }}</p>
+    </section>
+
+    <section class="score-card">
+        <div>
+            <p class="muted">Overall Customer Churn Rate</p>
+            <div class="score">{{ result.churn_rate }}%</div>
+            <p class="muted">Based on {{ result.total }} valid customer records</p>
+        </div>
+        <div class="score-circle">{{ result.churn_rate }}%</div>
+    </section>
+
+    <h2 class="section-heading">Customer Overview</h2>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Total Customers</span>
+            <strong>{{ result.total }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Churned Customers</span>
+            <strong>{{ result.churned }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Retained Customers</span>
+            <strong>{{ result.retained }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>High Risk</span>
+            <strong>{{ result.high_risk }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Medium Risk</span>
+            <strong>{{ result.medium_risk }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Low Risk</span>
+            <strong>{{ result.low_risk }}</strong>
+        </div>
+    </section>
+
+    <section class="report-card">
+        <h2>Customer Churn Distribution</h2>
+        <img class="chart" src="{{ result.chart1 }}" alt="Churn distribution chart">
+        <div class="validation-row">
+            <span>Churned</span>
+            <strong>{{ result.churned }}</strong>
+        </div>
+        <div class="validation-row">
+            <span>Retained</span>
+            <strong>{{ result.retained }}</strong>
+        </div>
+    </section>
+
+    <section class="report-card">
+        <h2>Customer Risk Distribution</h2>
+        <img class="chart" src="{{ result.chart2 }}" alt="Customer risk chart">
+        <p class="muted">Risk levels are rule-based indicators, not predicted cancellation probabilities.</p>
+    </section>
+
+    <section class="report-card">
+        <h2>Customer Segment Analysis</h2>
+
+        {% if result.segments %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Column</th>
+                        <th>Segment</th>
+                        <th>Customers</th>
+                        <th>Churn Rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in result.segments %}
+                    <tr>
+                        <td>{{ item.column }}</td>
+                        <td>{{ item.category }}</td>
+                        <td>{{ item.customers }}</td>
+                        <td>{{ item.churn_rate }}%</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No suitable categorical segment columns were found.</p>
+        {% endif %}
+    </section>
+
+    <section class="report-card">
+        <h2>Customer Behaviour Comparison</h2>
+
+        {% if result.behaviour %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Metric</th>
+                        <th>Churned Average</th>
+                        <th>Retained Average</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in result.behaviour %}
+                    <tr>
+                        <td>{{ item.column }}</td>
+                        <td>{{ item.churned_average }}</td>
+                        <td>{{ item.retained_average }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No suitable numerical behaviour columns were found.</p>
+        {% endif %}
+    </section>
+
+    <section class="report-card">
+        <h2>Engagement Analysis</h2>
+
+        {% if result.engagement %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Activity Metric</th>
+                        <th>Churned Average</th>
+                        <th>Retained Average</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in result.engagement %}
+                    <tr>
+                        <td>{{ item.column }}</td>
+                        <td>{{ item.churned_average }}</td>
+                        <td>{{ item.retained_average }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No recognised activity columns were found. Add columns such as LoginCount, ActivityScore or EngagementScore for engagement analysis.</p>
+        {% endif %}
+    </section>
+
+    <section class="report-card">
+        <h2>High-Priority Customer Risk Review</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Customer ID</th>
+                        <th>Risk Score</th>
+                        <th>Risk Level</th>
+                        <th>Risk Indicators</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in result.risk_scores %}
+                    <tr>
+                        <td>{{ item.customer }}</td>
+                        <td>{{ item.risk_score }}</td>
+                        <td><span class="risk {{ item.risk_level|lower }}">{{ item.risk_level }}</span></td>
+                        <td>{{ item.reasons }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p class="muted">Showing up to 50 customers, sorted by rule-based risk score.</p>
+    </section>
+
+    <section class="report-card">
+        <h2>Retention Recommendations</h2>
+        {% for item in result.recommendations %}
+        <div class="issue-row">✓ {{ item }}</div>
+        {% endfor %}
+    </section>
+
+    <section class="report-card">
+        <h2>Analysis Notes</h2>
+        <p>Original dataset rows: {{ result.original_rows }}</p>
+        <p>Records excluded due to missing or unrecognised churn labels: {{ result.invalid_churn }}</p>
+        <p>Churn status column: {{ result.churn_column }}</p>
+        <p class="muted">This application uses descriptive statistics and rule-based risk indicators. It does not train a predictive machine-learning model or establish the causes of cancellation.</p>
+    </section>
+
+    <section class="download-card">
+        <h2>Download Your Results</h2>
+        <p>Save the analysis output and report.</p>
+
+        <a class="download-button" href="{{ url_for('download', filename=cleaned_filename) }}">Download Analysis CSV</a>
+        <a class="download-button pdf-button" href="{{ url_for('report', report_id=report_id) }}">Download PDF Report</a>
+        <a class="back-link" href="/">← Analyse Another Dataset</a>
+    </section>
+
+</main>
+
+<footer>CHURNINSIGHT | Customer Retention Intelligence</footer>
+</body>
+</html>
